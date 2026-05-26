@@ -15,5 +15,5 @@ jobs:
     with:
       dockerfilename: ./Dockerfile.busybox
       tagname: ghcr.io/ashchpi/3proxy-busybox
-    secrets:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+#    secrets:
+#      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

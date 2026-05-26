@@ -15,5 +15,5 @@ jobs:
     with:
       dockerfilename: ./Dockerfile.full
       tagname: ghcr.io/ashchpi/3proxy-full
-    secrets:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+#    secrets:
+#      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
