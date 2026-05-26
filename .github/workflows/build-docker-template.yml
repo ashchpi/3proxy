@@ -1,0 +1,65 @@
+name: Docker build template
+
+permissions:
+  packages: write
+
+on:
+  workflow_call:
+    inputs:
+      dockerfilename:
+        required: true
+        type: string
+        description: 'Build dockerfile name'
+      tagname:
+        required: true
+        type: string
+        description: 'Docker tag name'
+#    secrets:
+#      GITHUB_TOKEN:
+#        required: true
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    -
+      name: Checkout
+      uses: actions/checkout@v5
+    -
+      name: env
+      run: |
+       pwd
+       echo "RELEASE=$(cat RELEASE)" >> $GITHUB_ENV
+       echo "VERSION=$(date +%y%m%d%H%M%S)" >> $GITHUB_ENV
+       echo "MAJOR=$(cat RELEASE | cut -d "-" -f 1)" >> $GITHUB_ENV
+       echo "SUBMAJOR=$(cat RELEASE | cut -d "-" -f 2)" >> $GITHUB_ENV
+       echo "MINOR=$(cat RELEASE | cut -d "-" -f 3)" >> $GITHUB_ENV
+    -
+      name: echo env
+      run: echo "release $RELEASE version $VERSION major $MAJOR submajor $SUBMAJOR minor $MINOR"
+    -
+      name: Set up QEMU
+      uses: docker/setup-qemu-action@v4
+    -
+      name: Set up Docker Buildx
+      id: buildx
+      uses: docker/setup-buildx-action@v4
+    -
+      name: Login to GitHub Container Registry
+      uses: docker/login-action@v4
+      with:
+        registry: ghcr.io
+        username: ${{ github.repository_owner }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    -
+      name: Build and push
+      uses: docker/build-push-action@v7
+      with:
+        context: .
+        file: ${{ inputs.dockerfilename }}
+        platforms: linux/amd64,linux/arm64
+        push: true
+        tags: ${{ inputs.tagname }}:${{ env.RELEASE }}

@@ -42,7 +42,7 @@ RUN cd /dist &&\
  ln -s /lib lib64 &&\
  ln -s /lib usr/lib &&\
  ln -s /lib usr/lib64 &&\
- cp /lib64/ld-*.so.* /dist/usr/local/3proxy/libexec &&\
+ cp /lib/*/ld-*.so.* /dist/usr/local/3proxy/libexec &&\
  cp "/lib/`gcc -dumpmachine`"/libdl.so.* /dist/usr/local/3proxy/libexec &&\
  cp "/lib/`gcc -dumpmachine`"/libcrypto.so.* /dist/usr/local/3proxy/libexec &&\
  cp "/lib/`gcc -dumpmachine`"/libssl.so.* /dist/usr/local/3proxy/libexec &&\

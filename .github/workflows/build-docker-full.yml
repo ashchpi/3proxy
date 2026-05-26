@@ -1,0 +1,19 @@
+name: Build full image
+
+permissions:
+  packages: write
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  call-deploy-template:
+    uses: ./.github/workflows/build-docker-template.yml
+    with:
+      dockerfilename: ./Dockerfile.full
+      tagname: ghcr.io/ashchpi/3proxy-full
+#    secrets:
+#      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
