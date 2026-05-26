@@ -14,6 +14,9 @@ on:
         required: true
         type: string
         description: 'Docker tag name'
+    secrets:
+      GITHUB_TOKEN:
+        required: true
 
 jobs:
 
