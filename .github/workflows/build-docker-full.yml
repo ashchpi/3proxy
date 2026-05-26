@@ -11,7 +11,7 @@ on:
 
 jobs:
   call-deploy-template:
-    uses: ./.github/workflows/deploy-template.yml
+    uses: ./.github/workflows/build-docker-template.yml
     with:
       dockerfilename: ./Dockerfile.full
       tagname: ghcr.io/ashchpi/3proxy-full
