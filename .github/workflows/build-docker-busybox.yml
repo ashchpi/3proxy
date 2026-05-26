@@ -1,0 +1,19 @@
+name: Build busybox image
+
+permissions:
+  packages: write
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  call-deploy-template:
+    uses: ./.github/workflows/deploy-template.yml
+    with:
+      dockerfilename: ./Dockerfile.busybox
+      tagname: ghcr.io/ashchpi/3proxy-busybox
+    secrets:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
